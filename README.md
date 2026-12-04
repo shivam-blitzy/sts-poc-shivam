@@ -1,4 +1,4 @@
-# stv-poc-shivam
+# sts-poc-shivam
 
 A Java program that prints the Blitzy wordmark and greets Blitzy on standard output, plus a one-page static site that shows the same wordmark and greeting.
 
