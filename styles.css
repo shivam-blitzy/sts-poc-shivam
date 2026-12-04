@@ -1,0 +1,70 @@
+/*
+ * Presentation for the static page at the repository root (index.html).
+ *
+ * Colours, spacing and font stacks are declared once below; the markup alone
+ * decides what the page shows, so nothing here adds, hides or replaces text.
+ * Both font stacks are local and end in a generic family, so the page renders
+ * from disk with no fetch; their family names are quoted so they read as names
+ * rather than as CSS keywords.
+ */
+
+:root {
+    --bg: #101014;
+    --fg: #f4f4f8;
+    --gutter: 1rem;
+    --mono: ui-monospace, "SFMono-Regular", "Menlo", "Consolas", monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", "Roboto", "Helvetica", "Arial", sans-serif;
+}
+
+html {
+    background: var(--bg);
+    color: var(--fg);
+}
+
+body {
+    box-sizing: border-box;
+    margin: 0;
+    min-height: 100vh;
+    padding: var(--gutter);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--sans);
+    line-height: 1.5;
+}
+
+/*
+ * Sized by its content: the artwork's fixed 35-column grid sets the column
+ * width, so the page reads as a small identity card at wide viewports and
+ * flexes down to the full content box at narrow ones.
+ */
+main {
+    max-width: 100%;
+}
+
+/*
+ * The wordmark is a five-line, 35-column monospace grid, so these declarations
+ * exist to keep its columns aligned. In the font size, 21 is that width in em
+ * (35 columns at roughly 0.6em per glyph) and 2rem is this file's two --gutter
+ * values, so the artwork exactly fills the 288px content box of a 320px
+ * viewport and stops growing at 1rem above it. A line height below 1.2 folds
+ * the five rows into one block, white-space: pre keeps the grid intact, and
+ * overflow-x: auto absorbs font-metric rounding instead of pushing a
+ * page-level horizontal scrollbar.
+ */
+.wordmark {
+    font-family: var(--mono);
+    font-size: min(1rem, calc((100vw - 2rem) / 21));
+    line-height: 1.1;
+    white-space: pre;
+    margin: 0 0 1.5rem;
+    overflow-x: auto;
+}
+
+h1 {
+    font-size: clamp(1.25rem, 4vw, 2rem);
+    font-weight: 600;
+    margin: 0;
+    text-align: center;
+    color: var(--fg);
+}
