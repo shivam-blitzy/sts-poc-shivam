@@ -1,8 +1,6 @@
 package com.example;
 
-/**
- * Prints the Blitzy wordmark and the greeting.
- */
+/** Prints the Blitzy wordmark and the greeting. */
 public class HelloWorld {
 
     private static final String GREETING = "Hello, Blitzy!";
