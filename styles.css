@@ -44,19 +44,19 @@ main {
 
 /*
  * The wordmark is a five-line, 35-column monospace grid, so these declarations
- * exist to keep its columns aligned. In the font size, 21.2 is that width in
- * em: 35 columns at the widest monospace advance browsers report, 0.6025em per
- * glyph, is 21.09em, and a budget of 21em leaves the longest row 0.35% wider
- * than its box, which overflow-x: auto then answers with a scrollbar strip
- * across the wordmark. 2rem is this file's two --gutter values, so at a 320px
- * viewport the artwork fills the 288px content box without overflowing it and
- * above roughly 371px it stops growing at 1rem. A line height below 1.2 folds
- * the five rows into one block, white-space: pre keeps the grid intact, and
- * overflow-x: auto stays as the safety net for a face with wider metrics.
+ * exist to keep its columns aligned. In the font size, 21 is that width in em:
+ * 35 columns at about 0.602em per monospace glyph is about 21.07em of text, so
+ * a budget of 21em leaves the longest row about 0.34% wider than its box (under
+ * a pixel at this size), which overflow-x: auto absorbs. 2rem is this file's
+ * two --gutter values, so the content box at a 320px viewport is 288px; above
+ * a 368px viewport the 1rem cap takes over and the artwork stops growing. A
+ * line height below 1.2 folds the five rows into one block, white-space: pre
+ * keeps the grid intact, and overflow-x: auto stays as the safety net for a
+ * face with wider metrics.
  */
 .wordmark {
     font-family: var(--mono);
-    font-size: min(1rem, calc((100vw - 2rem) / 21.2));
+    font-size: min(1rem, calc((100vw - 2rem) / 21));
     line-height: 1.1;
     white-space: pre;
     margin: 0 0 1.5rem;
